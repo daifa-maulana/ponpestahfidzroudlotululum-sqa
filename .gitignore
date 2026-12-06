@@ -19,6 +19,7 @@ backend/uploads/
 local-db/*.sqlite*
 .postman/
 postman/
+docs/TahfidzRU Greybox SQA Collection/
 
 
 

@@ -45,9 +45,9 @@ npm run dev:all
 
 | Tim | Anggota | Folder Test | Panduan Lengkap |
 | :--- | :--- | :--- | :--- |
-| **Blackbox** | 2 Orang | `tests/blackbox/` | [docs/panduan-blackbox.md](docs/panduan-blackbox.md) |
-| **Whitebox** | 2 Orang | `tests/whitebox/` | [docs/panduan-whitebox.md](docs/panduan-whitebox.md) |
-| **Greybox** | 2 Orang | `tests/greybox/` | [docs/panduan-greybox.md](docs/panduan-greybox.md) |
+| **Blackbox** | 2 Orang | `tests/blackbox/` | [docs/blackbox/panduan-blackbox.md](docs/blackbox/panduan-blackbox.md) |
+| **Whitebox** | 2 Orang | `tests/whitebox/` | [docs/whitebox/panduan-whitebox.md](docs/whitebox/panduan-whitebox.md) |
+| **Greybox** | 2 Orang *(atau mandiri)* | `tests/greybox/` | [docs/greybox/panduan-greybox.md](docs/greybox/panduan-greybox.md) · [Laporan PDF](docs/greybox/laporan-greybox.pdf) |
 
 Dokumen pendukung lainnya:
 - Setup & catatan kendala: [docs/setup.md](docs/setup.md)
