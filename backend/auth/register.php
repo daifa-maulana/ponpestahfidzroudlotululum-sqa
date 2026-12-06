@@ -1,0 +1,25 @@
+<?php
+require_once __DIR__ . "/../config.php";
+setCORS();
+if ($_SERVER["REQUEST_METHOD"] !== "POST") jsonErr("Method not allowed",405);
+$b    = getBody();
+$email = trim($b["email"] ?? "");
+$pass  = $b["password"] ?? "";
+$name  = trim($b["full_name"] ?? "");
+if (!$email || !$pass || !$name) jsonErr("Semua field wajib diisi");
+if (strlen($pass) < 6) jsonErr("Password minimal 6 karakter");
+if (!filter_var($email,FILTER_VALIDATE_EMAIL)) jsonErr("Format email tidak valid");
+$db = getDB();
+$st = $db->prepare("SELECT id FROM users WHERE email=?");
+$st->execute([$email]);
+if ($st->fetch()) jsonErr("Email sudah terdaftar",409);
+$cnt = $db->prepare("SELECT COUNT(*) FROM users WHERE role='admin'");
+$cnt->execute();
+$isFirst = ($cnt->fetchColumn() == 0);
+$id   = uuid();
+$hash = password_hash($pass,PASSWORD_BCRYPT);
+$role = $isFirst ? "admin" : "wali";
+$approved = $isFirst ? 1 : 0;
+$ins = $db->prepare("INSERT INTO users (id,email,password_hash,full_name,role,is_approved) VALUES (?,?,?,?,?,?)");
+$ins->execute([$id,$email,$hash,$name,$role,$approved]);
+jsonOk(["message"=>$isFirst?"Akun admin berhasil dibuat":"Registrasi berhasil, tunggu persetujuan admin","is_approved"=>$isFirst],201);

@@ -1,0 +1,9 @@
+{
+  "name": "SiData Pesantren - Roudhlatul Ulum",
+  "description": "Sistem Informasi Manajemen Tahfidz dan Administrasi Pondok Pesantren Tahfidz Putri Roudhlatul Ulum",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

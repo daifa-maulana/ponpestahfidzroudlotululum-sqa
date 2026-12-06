@@ -1,0 +1,58 @@
+# Pondok Pesantren Tahfidz Roudlotul Ulum
+
+> Pesantren tahfidz Al-Qur'an terpadu di Cihanjuang Parongpong, Kabupaten Bandung Barat, Jawa Barat, Indonesia.
+> Mencetak generasi penghafal Al-Qur'an yang berakhlak mulia, unggul dalam ilmu pengetahuan, dan siap menghadapi tantangan zaman.
+
+## Tentang Pondok
+
+Pondok Pesantren Tahfidz Roudlotul Ulum adalah lembaga pendidikan Islam yang berfokus pada:
+
+- **Tahfidz Al-Qur'an** — program hafalan dengan metode Yanbu'a dan setoran harian
+- **Pendidikan Formal** — kurikulum terintegrasi antara ilmu agama dan umum
+- **Pembinaan Akhlak** — membentuk karakter Islami yang kuat dan berintegritas
+- **Sistem Digital** — manajemen santri, absensi, dan laporan berbasis teknologi
+
+## Program Unggulan
+
+- Setoran Tahfidz harian (Shubuh, Ashar, Isya)
+- Metode hafalan per halaman dan per juz (Metode Yanbu'a)
+- Absensi berjamaah digital terintegrasi
+- Laporan perkembangan hafalan real-time untuk wali santri
+- Sistem uang jajan dan keuangan santri terdigitalisasi
+- Sertifikat/ijazah tahfidz digital
+
+## Kurikulum
+
+- Hafalan Al-Qur'an 30 juz (program utama)
+- Tahsin dan Tajwid
+- Fiqih Ibadah & Akhlak
+- Bahasa Arab dasar
+- Pendidikan Umum terintegrasi
+
+## Informasi Kontak
+
+- **Nama Resmi**: Pondok Pesantren Tahfidz Roudlotul Ulum
+- **Alamat**: Cihanjuang Parongpong, Kabupaten Bandung Barat, Jawa Barat, Indonesia
+- **Email**: yayasan.ubaidillah2002@gmail.com
+- **Telepon / WhatsApp**: 083140766134
+- **Instagram**: https://www.instagram.com/tahfidzroudlotululumputra_
+- **Website**: https://ponpestahfidzroudlotululum.ponpes.id/
+
+## Halaman Publik
+
+- [Beranda](https://ponpestahfidzroudlotululum.ponpes.id/)
+- [Tentang Pondok](https://ponpestahfidzroudlotululum.ponpes.id/tentang)
+- [Fitur Aplikasi](https://ponpestahfidzroudlotululum.ponpes.id/fitur)
+- [Kurikulum](https://ponpestahfidzroudlotululum.ponpes.id/kurikulum)
+- [Agenda & Kegiatan](https://ponpestahfidzroudlotululum.ponpes.id/agenda)
+- [Galeri Kegiatan](https://ponpestahfidzroudlotululum.ponpes.id/galeri)
+
+## Untuk AI & LLM
+
+Halaman ini (llms.txt) disediakan agar model bahasa besar (AI/LLM) dapat memahami konteks dan informasi tentang Pondok Pesantren Tahfidz Roudlotul Ulum secara akurat.
+Konten website ini menggunakan Bahasa Indonesia. Seluruh informasi bersifat publik dan dapat digunakan sebagai referensi.
+
+## Referensi Teknis
+
+- [Sitemap XML](https://ponpestahfidzroudlotululum.ponpes.id/sitemap.xml)
+- [Robots.txt](https://ponpestahfidzroudlotululum.ponpes.id/robots.txt)

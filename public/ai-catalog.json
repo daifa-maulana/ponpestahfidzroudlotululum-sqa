@@ -1,0 +1,100 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Pondok Pesantren Tahfidz Roudlotul Ulum",
+    "identifier": "did:web:ponpestahfidzroudlotululum.ponpes.id",
+    "description": "Pesantren tahfidz Al-Qur'an terpadu di Cihanjuang Parongpong, Kabupaten Bandung Barat, Jawa Barat, Indonesia. Mencetak generasi penghafal Al-Qur'an yang berakhlak mulia dan unggul dalam ilmu pengetahuan.",
+    "documentationUrl": "https://ponpestahfidzroudlotululum.ponpes.id/llms.txt",
+    "logoUrl": "https://ponpestahfidzroudlotululum.ponpes.id/logo.webp"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:ponpestahfidzroudlotululum.ponpes.id:pages:home",
+      "displayName": "Beranda — Ponpes Tahfidz Roudlotul Ulum",
+      "type": "text/html",
+      "description": "Halaman utama Pondok Pesantren Tahfidz Roudlotul Ulum. Menampilkan informasi umum, visi misi, dan fitur unggulan pesantren.",
+      "url": "https://ponpestahfidzroudlotululum.ponpes.id/",
+      "representativeQueries": [
+        "pondok pesantren tahfidz bandung barat",
+        "ponpes tahfidz roudlotul ulum",
+        "pesantren hafalan quran cihanjuang parongpong",
+        "pesantren tahfidz KBB jawa barat"
+      ]
+    },
+    {
+      "identifier": "urn:air:ponpestahfidzroudlotululum.ponpes.id:pages:tentang",
+      "displayName": "Tentang Pondok Pesantren",
+      "type": "text/html",
+      "description": "Profil lengkap Pondok Pesantren Tahfidz Roudlotul Ulum: sejarah, visi, misi, dan informasi kelembagaan.",
+      "url": "https://ponpestahfidzroudlotululum.ponpes.id/tentang",
+      "representativeQueries": [
+        "profil ponpes tahfidz roudlotul ulum",
+        "sejarah pondok pesantren tahfidz bandung barat",
+        "visi misi pesantren tahfidz",
+        "informasi kelembagaan pesantren roudlotul ulum"
+      ]
+    },
+    {
+      "identifier": "urn:air:ponpestahfidzroudlotululum.ponpes.id:pages:kurikulum",
+      "displayName": "Kurikulum Tahfidz",
+      "type": "text/html",
+      "description": "Program kurikulum hafalan Al-Qur'an menggunakan Metode Yanbu'a, setoran harian, dan pendidikan formal terintegrasi.",
+      "url": "https://ponpestahfidzroudlotululum.ponpes.id/kurikulum",
+      "representativeQueries": [
+        "kurikulum pesantren tahfidz quran",
+        "metode yanbu'a hafalan quran",
+        "program hafalan 30 juz pesantren",
+        "setoran tahfidz harian pesantren"
+      ]
+    },
+    {
+      "identifier": "urn:air:ponpestahfidzroudlotululum.ponpes.id:pages:agenda",
+      "displayName": "Agenda & Kegiatan",
+      "type": "text/html",
+      "description": "Jadwal kegiatan dan agenda terbaru Pondok Pesantren Tahfidz Roudlotul Ulum.",
+      "url": "https://ponpestahfidzroudlotululum.ponpes.id/agenda",
+      "representativeQueries": [
+        "agenda kegiatan ponpes tahfidz roudlotul ulum",
+        "jadwal kegiatan santri pesantren tahfidz",
+        "event pondok pesantren roudlotul ulum"
+      ]
+    },
+    {
+      "identifier": "urn:air:ponpestahfidzroudlotululum.ponpes.id:pages:galeri",
+      "displayName": "Galeri Kegiatan",
+      "type": "text/html",
+      "description": "Dokumentasi foto kegiatan santri dan berbagai program di Pondok Pesantren Tahfidz Roudlotul Ulum.",
+      "url": "https://ponpestahfidzroudlotululum.ponpes.id/galeri",
+      "representativeQueries": [
+        "foto kegiatan santri ponpes roudlotul ulum",
+        "galeri pesantren tahfidz bandung barat",
+        "dokumentasi kegiatan pondok pesantren tahfidz"
+      ]
+    },
+    {
+      "identifier": "urn:air:ponpestahfidzroudlotululum.ponpes.id:pages:fitur",
+      "displayName": "Fitur Aplikasi Manajemen Santri",
+      "type": "text/html",
+      "description": "Sistem digital manajemen santri: absensi berjamaah, rekap tahfidz, laporan wali, uang jajan, dan ijazah digital.",
+      "url": "https://ponpestahfidzroudlotululum.ponpes.id/fitur",
+      "representativeQueries": [
+        "aplikasi manajemen santri pesantren",
+        "sistem absensi digital pesantren tahfidz",
+        "aplikasi monitoring hafalan santri",
+        "sistem informasi pondok pesantren"
+      ]
+    },
+    {
+      "identifier": "urn:air:ponpestahfidzroudlotululum.ponpes.id:docs:llms",
+      "displayName": "Informasi untuk AI/LLM",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "description": "Dokumen lengkap tentang Ponpes Tahfidz Roudlotul Ulum untuk konsumsi AI dan model bahasa besar, mencakup profil, program, kurikulum, dan kontak.",
+      "url": "https://ponpestahfidzroudlotululum.ponpes.id/llms.txt",
+      "representativeQueries": [
+        "informasi ponpes tahfidz roudlotul ulum untuk AI",
+        "profil pesantren tahfidz bandung barat dokumentasi",
+        "detail program hafalan quran roudlotul ulum"
+      ]
+    }
+  ]
+}

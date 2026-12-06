@@ -1,0 +1,33 @@
+// Data Dummy Santri Putri (disanitasi untuk repository pengujian SQA publik)
+export const MOCK_PUTRI_SANTRI = [
+  {
+    id: 'dummy-putri-01',
+    nis: 'P-01',
+    name: 'Santri Putri Dummy 1',
+    class_name: 'Tahfidz Putri',
+    type: 'Mukim',
+    kategori: 'putri',
+    gender: 'P',
+    birth_date: null,
+    address: null,
+    wali_id: 'u-wali-02',
+    photo_url: null,
+    tahfidz_level: 'bilghoib',
+    created_at: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: 'dummy-putri-02',
+    nis: 'P-02',
+    name: 'Santri Putri Dummy 2',
+    class_name: 'Tahfidz Putri',
+    type: 'Mukim',
+    kategori: 'putri',
+    gender: 'P',
+    birth_date: null,
+    address: null,
+    wali_id: 'u-wali-02',
+    photo_url: null,
+    tahfidz_level: 'binnadzhor',
+    created_at: '2026-01-01T00:00:00Z',
+  },
+];

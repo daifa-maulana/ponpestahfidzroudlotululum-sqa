@@ -1,0 +1,77 @@
+# ============================================================
+#  Ponpes Tahfidz Roudlotul Ulum — robots.txt
+#  Website : https://ponpestahfidzroudlotululum.ponpes.id
+#  Updated : 2026-10-08
+# ============================================================
+
+# ── Semua crawler web ────────────────────────────────────────
+User-agent: *
+
+# Izinkan halaman publik
+Allow: /$
+Allow: /tentang
+Allow: /fitur
+Allow: /agenda
+Allow: /galeri
+Allow: /pondok-putra
+Allow: /pondok-putri
+Allow: /berita
+Allow: /login
+Allow: /register
+
+# Izinkan aset statis
+Allow: /assets/
+Allow: /uploads/galeri/
+Allow: /logo.webp
+Allow: /logo.png
+Allow: /favicon.ico
+
+# Blokir area privat & internal
+Disallow: /admin/
+Disallow: /pengurus/
+Disallow: /pengajar/
+Disallow: /wali/
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /backend/
+Disallow: /uploads/santri/
+
+# Blokir file teknis yang tidak perlu diindeks
+Disallow: /*.json$
+Disallow: /*.php$
+Disallow: /*.sql$
+
+# Crawl-delay: sopan ke server shared hosting
+Crawl-delay: 5
+
+# ── Google Bot ───────────────────────────────────────────────
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /pengurus/
+Disallow: /pengajar/
+Disallow: /wali/
+Disallow: /api/
+Disallow: /backend/
+Crawl-delay: 2
+
+# ── Google Image Bot ─────────────────────────────────────────
+User-agent: Googlebot-Image
+Allow: /uploads/galeri/
+Allow: /logo.webp
+Allow: /logo.png
+Disallow: /uploads/santri/
+
+# ── Bing Bot ─────────────────────────────────────────────────
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /pengurus/
+Disallow: /pengajar/
+Disallow: /wali/
+Disallow: /api/
+Disallow: /backend/
+Crawl-delay: 5
+
+# ── Sitemap ──────────────────────────────────────────────────
+Sitemap: https://ponpestahfidzroudlotululum.ponpes.id/sitemap.xml
