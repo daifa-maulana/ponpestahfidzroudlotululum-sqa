@@ -17,6 +17,8 @@ backend/uploads/
 *.dump.sql
 *dump*.sql
 local-db/*.sqlite*
+.postman/
+postman/
 
 
 
