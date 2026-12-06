@@ -23,8 +23,8 @@ Agar kedua anggota memegang bagian yang jelas dan tidak tumpang tindih:
 
 | Anggota | Fokus Modul & File | Skenario Tanggung Jawab | Bagian di Video Tutorial (~4 menit) |
 | :--- | :--- | :--- | :--- |
-| **Anggota 1 — Blackbox** | **Autentikasi & Registrasi UI**<br>- `src/pages/Login.tsx`<br>- `src/pages/Register.tsx` | **BB-01 s.d. BB-06**<br>(Login valid/invalid, network error, toggle password, BVA password 7/8/9 karakter, duplikasi email) | Menjelaskan konsep Blackbox (EP & BVA), demo manual `/register` & `/login` di browser, serta menjalankan test `auth.blackbox.test.tsx` |
-| **Anggota 2 — Blackbox** | **Form Operasional & Filter UI**<br>- `src/pages/admin/SantriManagement.tsx`<br>- `src/pages/admin/TahfidzManagement.tsx`<br>- `src/pages/wali/UangJajanWali.tsx` / `UangJajanManagement.tsx` | **BB-07 s.d. BB-10**<br>(Pencarian/filter tipe santri, pagination BVA 10/11 data, validasi setoran tanpa santri, BVA nominal top up `0`/`-1`/`1`) | Demo manual filter Santri & input nominal `0` pada Uang Jajan di browser, menjalankan test `operasional.blackbox.test.tsx`, serta melaporkan temuan bug UI |
+| **Anggota 1 — Blackbox** | **Autentikasi & Registrasi UI**<br>- `src/pages/Login.tsx`<br>- `src/pages/Register.tsx`<br>📄 File test: `tests/blackbox/auth.blackbox.test.tsx` | **BB-01 s.d. BB-07**<br>(Login valid/invalid, network error, toggle password, checkbox Ingat Saya, BVA password 7/8/9 karakter, duplikasi email) | Menjelaskan konsep Blackbox (EP & BVA), demo manual `/register` & `/login` di browser, serta menjalankan test `auth.blackbox.test.tsx` |
+| **Anggota 2 — Blackbox** | **Form Operasional & Filter UI**<br>- `src/pages/admin/SantriManagement.tsx`<br>- `src/pages/admin/TahfidzManagement.tsx`<br>- `src/pages/wali/UangJajanWali.tsx` / `UangJajanManagement.tsx`<br>📄 File test: `tests/blackbox/operasional.blackbox.test.tsx` | **BB-08 s.d. BB-12**<br>(Pencarian/filter tipe santri, validasi wajib nama/NIS, pagination BVA 10/11 data, validasi setoran tanpa santri & mode `Yanbu'a`/`per_juz`, BVA nominal top up `0`/`-1`/`1`) | Demo manual filter Santri & input nominal `0` pada Uang Jajan di browser, menjalankan test `operasional.blackbox.test.tsx`, serta melaporkan temuan bug UI |
 
 ---
 
@@ -80,10 +80,13 @@ Menguji nilai tepat di **batas bawah - 1**, **tepat batas**, dan **batas + 1**:
 | **BB-01** | Anggota 1 | `Login.tsx` | EP (Valid) | Ketik `admin.putra@lokal.test` & `SqaDummy#2026`, klik submit | Fungsi `login` terpanggil dan navigasi berpindah ke `/admin` |
 | **BB-02** | Anggota 1 | `Login.tsx` | EP (Invalid) | Submit email valid + password salah (mock reject `"Email atau password salah"`) | Teks error `"Email atau password salah"` tampil di form |
 | **BB-03** | Anggota 1 | `Login.tsx` | EP (Invalid) | Simulasi error `"Failed to fetch"` saat submit | Teks `"Gagal menghubungi server. Periksa koneksi internet Anda."` tampil |
-| **BB-04** | Anggota 1 | `Login.tsx` | EP (UI Toggle) | Klik tombol toggle mata di sebelah input password | Atribut `type` input berubah dari `"password"` ke `"text"` |
-| **BB-05** | Anggota 1 | `Register.tsx` | BVA (`min-1`) | Ketik nama, email, dan password 7 karakter (`1234567`) | Elemen input gagal validasi `minLength` (`validity.tooShort === true`) & `api.register` tidak dipanggil |
+| **BB-04** | Anggota 1 | `Login.tsx` | EP (UI Toggle & Remember Me) | Klik tombol toggle mata dan ubah checkbox `"Ingat Saya"` lalu submit | Atribut `type` berubah `"password"` ↔ `"text"` dan `localStorage.getItem('remember_me')` mencerminkan pilihan |
+| **BB-05** | Anggota 1 | `Register.tsx` | BVA (`min-1`) | Ketik nama, email, dan password 7 karakter (`1234567`), serta uji format email tanpa `@` | Input gagal validasi HTML5 (`validity.tooShort === true` / `typeMismatch === true`) & `api.register` tidak dipanggil |
 | **BB-06** | Anggota 1 | `Register.tsx` | BVA (`min`) | Ketik nama, email baru, dan password tepat 8 karakter (`12345678`), klik daftar | `api.register` dipanggil dan layar menampilkan `"Pendaftaran Berhasil!"` |
 | **BB-07** | Anggota 1 | `Register.tsx` | EP (Duplicate) | Daftar saat `api.register` melempar error HTTP 409 | Pesan error duplikasi email tampil di form |
 | **BB-08** | Anggota 2 | `SantriManagement.tsx` | EP & BVA (Filter/Pagination) | Render 11 santri dummy, filter `Non-Mukim`, lalu cari `"Zaid"` | Pagination awalnya membatasi 10 baris di hal 1; setelah filter hanya menampilkan santri cocok |
-| **BB-09** | Anggota 2 | `TahfidzManagement.tsx` | EP (Invalid) | Submit form setoran saat belum memilih santri | Toast error `"Pilih santri terlebih dahulu"` muncul dan `createTahfidz` tidak dipanggil |
-| **BB-10** | Anggota 2 | `UangJajanWali.tsx` | BVA (`0` vs `1`) | Buka modal top up, submit nominal `0`, lalu ulangi dengan nominal `1` | Nominal `0` memicu toast `"Mohon masukkan nominal yang valid"`; nominal `1` memanggil `createTransaction` |
+| **BB-09** | Anggota 2 | `SantriManagement.tsx` | EP (Required Input) | Buka modal tambah santri, kosongkan `name`/`nis` vs isi data valid | Input wajib menolak submit jika kosong; data valid memanggil `createSantri` |
+| **BB-10** | Anggota 2 | `TahfidzManagement.tsx` | EP (Invalid & Mode) | Submit form setoran saat belum memilih santri; lalu pilih santri `yanbua` vs `bilghoib` (`per_juz`) | Belum pilih santri → toast `"Pilih santri terlebih dahulu"`; field input menyesuaikan tingkat/mode |
+| **BB-11** | Anggota 2 | `UangJajanWali.tsx` | BVA (`-1`, `0`, `1`) | Buka modal top up, submit nominal `-1` dan `0`, lalu ulangi dengan nominal `1` | `-1` dan `0` memicu toast `"Mohon masukkan nominal yang valid"`; nominal `1` memanggil `createTransaction` |
+
+*(Sertakan komentar di atas tiap test berisi: ID, Modul, Skenario, Input/Partisi/BVA, dan Expected Result.)*

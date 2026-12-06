@@ -21,8 +21,8 @@ Dokumen ini menjadi panduan lengkap bagi **Tim Greybox (2 orang)** untuk melakuk
 
 | Anggota | Fokus Endpoint & Tabel DB | Skenario Tanggung Jawab | Bagian di Video Tutorial (~5 menit) |
 | :--- | :--- | :--- | :--- |
-| **Anggota 1 — Greybox** | **Autentikasi, User Approval, & Santri**<br>- `/api/auth/register.php`, `/api/auth/login.php`<br>- `/api/santri.php`<br>- `/api/users.php`<br>- Tabel `users`, `santri` | **GB-01 s.d. GB-05**<br>(Verifikasi `password_hash` bcrypt di DB, penolakan `is_approved=0`, isolasi `unit` & `wali_id`, constraint unik `nis`, RBAC `admin` vs `superadmin`) | Menjelaskan konsep Greybox & skema tabel `users`/`santri`, demo Postman + cek `users` di SQLite Viewer, lalu menjalankan suite test `auth-santri.greybox.test.ts` |
-| **Anggota 2 — Greybox** | **Transaksi Uang Jajan, Absensi, & Relasi DB**<br>- `/api/transactions.php`<br>- `/api/absensi.php`<br>- `/api/dashboard.php`<br>- Tabel `transactions`, `absensi` | **GB-06 s.d. GB-10**<br>(Penolakan uang jajan santri putri, alur `Pending`→`Paid`, proteksi hapus wali, upsert unique key `absensi`, `ON DELETE CASCADE`, integritas statistik dashboard) | Demo Postman transaksi santri putra vs putri + cek tabel `transactions`/`absensi`, menjalankan suite test `transaksi-absensi.greybox.test.ts`, serta menjelaskan temuan bug integrasi backend asli |
+| **Anggota 1 — Greybox** | **Autentikasi, User Approval, & Santri**<br>- `/api/auth/register.php`, `/api/auth/login.php`<br>- `/api/santri.php`<br>- `/api/users.php`<br>- Tabel `users`, `santri`<br>📄 File test: `tests/greybox/auth-santri.greybox.test.ts` | **GB-01 s.d. GB-05**<br>(Verifikasi `password_hash` bcrypt di DB, penolakan `is_approved=0`, isolasi `unit` & `wali_id`, constraint unik `nis`, RBAC `admin` vs `superadmin`) | Menjelaskan konsep Greybox & skema tabel `users`/`santri`, demo Postman + cek `users` di SQLite Viewer, lalu menjalankan suite test `auth-santri.greybox.test.ts` |
+| **Anggota 2 — Greybox** | **Transaksi Uang Jajan, Absensi, & Relasi DB**<br>- `/api/transactions.php`<br>- `/api/absensi.php`<br>- `/api/dashboard.php`<br>- Tabel `transactions`, `absensi`<br>📄 File test: `tests/greybox/transaksi-absensi.greybox.test.ts` | **GB-06 s.d. GB-10**<br>(Penolakan uang jajan santri putri, alur `Pending`→`Paid`, proteksi hapus wali, upsert unique key `absensi`, `ON DELETE CASCADE`, integritas statistik dashboard) | Demo Postman transaksi santri putra vs putri + cek tabel `transactions`/`absensi`, menjalankan suite test `transaksi-absensi.greybox.test.ts`, serta menjelaskan temuan bug integrasi backend asli |
 
 ---
 
@@ -114,3 +114,13 @@ Seluruh test otomatis dijalankan pada DB `:memory:` yang direset sebelum dan dib
 | **GB-08** | Anggota 2 | `PUT & DELETE /api/transactions.php` → `transactions` | Admin approve `tx-03` (`Pending` → `Paid`), lalu `wali1` mencoba menghapus `tx-03` | Approve → `200` (`status='Paid'` di DB); hapus oleh wali setelah `Paid` → `403` & baris tetap ada |
 | **GB-09** | Anggota 2 | `POST /api/absensi.php` → `absensi` | Kirim absensi `Hadir` lalu kirim ulang tanggal/sesi/tipe sama dengan `Sakit` | HTTP `200`; di tabel `absensi` tetap hanya `1` baris dengan `status='Sakit'` |
 | **GB-10** | Anggota 2 | `DELETE /api/santri.php` & `GET /api/dashboard.php` | Verifikasi statistik `pendingTransactions` lalu `admin` menghapus santri `s-putra-01` | `pendingTransactions` cocok dengan jumlah `status='Pending'` di tabel `transactions`; setelah delete, baris anak di `absensi`, `tahfidz`, `transactions` ikut terhapus (`CASCADE`) |
+
+---
+
+## 6. Daftar Indikasi Bug Asli untuk Dicatat Tim (Jangan Diperbaiki Diam-Diam)
+
+Sesuai standar SQA, jika pengujian atau inspeksi menemukan bug nyata pada kode aplikasi asli, **catat sebagai temuan bug** (ID Bug, langkah reproduksi, severity) untuk dimasukkan ke laporan akhir:
+1. `backend/api/auth/login.php` (baris 122–132): Menerima password sembarang untuk user terdaftar lalu menimpa `password_hash` di database (*Critical*).
+2. `backend/api/ijazah.php`: File endpoint tidak ada di folder `backend/api/`, meskipun dipanggil oleh `src/lib/api.ts` (*High*).
+3. `src/pages/admin/AdminDashboard.tsx` (baris 57): Memfilter `tr.status === 'pending'` (huruf kecil), padahal status tersimpan `'Pending'` (huruf kapital) sehingga counter selalu `0` (*Medium*).
+4. `backend/api/dashboard.php` (baris 8): Menghitung `pendingTransactions` dari tabel `users` (`is_approved=0`), bukan dari tabel `transactions` (*Medium*).

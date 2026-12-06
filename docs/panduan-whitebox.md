@@ -19,8 +19,8 @@ Dokumen ini menjadi panduan lengkap bagi **Tim Whitebox (2 orang)** untuk melaku
 
 | Anggota | Fokus File & Fungsi Target | Skenario & Analisis CFG | Bagian di Video Tutorial (~5 menit) |
 | :--- | :--- | :--- | :--- |
-| **Anggota 1 — Whitebox** | **Lapisan Client Utility & Guard**<br>- `src/lib/api.ts` (`getPhotoUrl`, `setToken`, `getToken`, `removeToken`, `request`)<br>- `src/components/ProtectedRoute.tsx`<br>- `src/utils/format.ts` (`formatRupiah`) | **WB-01 s.d. WB-06**<br>+ CFG & perhitungan $V(G)$ untuk `getPhotoUrl()` dan `ProtectedRoute()` | Menjelaskan CFG & rumus Cyclomatic Complexity, menjalankan `npm run test:coverage`, lalu membuka `coverage/index.html` untuk `api.ts` dan `ProtectedRoute.tsx` |
-| **Anggota 2 — Whitebox** | **Lapisan Data Service & JWT Security**<br>- `src/constants/galeriItems.ts` (`isRawUploadFilename`, `mapGaleriFromDb`)<br>- `src/services/data.ts` (`getSantriList`, `getAgenda`, `getDashboardStats`)<br>- `local-server/auth.ts` (`jwtSign`, `jwtVerify`) | **WB-07 s.d. WB-11**<br>+ CFG & perhitungan $V(G)$ untuk `jwtVerify()` | Menjelaskan branch coverage pada token JWT (`jwtVerify`) & fallback `dataService`, menunjukkan baris hijau/merah di `coverage/index.html`, dan menjelaskan bagian yang belum tercover |
+| **Anggota 1 — Whitebox** | **Lapisan Client Utility & Guard**<br>- `src/lib/api.ts` (`getPhotoUrl`, `setToken`, `getToken`, `removeToken`, `request`)<br>- `src/components/ProtectedRoute.tsx`<br>- `src/utils/format.ts` (`formatRupiah`)<br>📄 File test: `tests/whitebox/client-guard.whitebox.test.tsx` | **WB-01 s.d. WB-06**<br>+ CFG & perhitungan $V(G)$ untuk `getPhotoUrl()` dan `ProtectedRoute()` | Menjelaskan CFG & rumus Cyclomatic Complexity, menjalankan `npm run test:coverage`, lalu membuka `coverage/index.html` untuk `api.ts` dan `ProtectedRoute.tsx` |
+| **Anggota 2 — Whitebox** | **Lapisan Data Service & JWT Security**<br>- `src/constants/galeriItems.ts` (`isRawUploadFilename`, `mapGaleriFromDb`)<br>- `src/services/data.ts` (`getSantriList`, `getAgenda`, `getDashboardStats`)<br>- `local-server/auth.ts` (`jwtSign`, `jwtVerify`)<br>📄 File test: `tests/whitebox/service-auth.whitebox.test.ts` | **WB-07 s.d. WB-11**<br>+ CFG & perhitungan $V(G)$ untuk `jwtVerify()` | Menjelaskan branch coverage pada token JWT (`jwtVerify`) & fallback `dataService`, menunjukkan baris hijau/merah di `coverage/index.html`, dan menjelaskan bagian yang belum tercover |
 
 ---
 
@@ -115,3 +115,5 @@ flowchart TD
 | **WB-09** | Anggota 2 | `dataService.getAgenda` | Branch Coverage | `activeOnly=true` vs `false` dengan nilai `is_active` `1`, `'1'`, `0`, `false` | `activeOnly=true` memfilter hanya agenda aktif; `false` mengembalikan semua |
 | **WB-10** | Anggota 2 | `jwtSign` & `jwtVerify` | Path Testing (CFG) | `""`, `"abc"`, signature diubah, base64 non-JSON, `exp=-10`, token sah | 5 jalur invalid mengembalikan `null`; 1 jalur sah mengembalikan payload user |
 | **WB-11** | Anggota 2 | `dataService.getDashboardStats` | Catch Fallback Path | API sukses mengembalikan objek stats vs API throw error | Mengembalikan data API saat sukses; fallback default (`santriCount: 55`) saat error |
+
+*(Sertakan komentar di atas tiap test berisi: ID, Modul, Skenario, Input, Expected Result, dan cabang/jalur yang ditutup.)*
